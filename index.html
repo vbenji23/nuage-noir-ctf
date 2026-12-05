@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuage Noir — CTF cloud</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="cloud">☁</span> NUAGE <b>NOIR</b><small>CTF · sécurité cloud</small></div>
+    <form id="flagForm" class="flagbox" autocomplete="off">
+      <input id="flagInput" placeholder="NOIR{...}" spellcheck="false">
+      <button>Valider</button>
+      <span id="flagMsg"></span>
+    </form>
+    <div class="score"><span id="score">0</span>/16 <button id="resetAll" title="Tout recommencer">↺</button></div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="mission" class="on">📋 Mission</button>
+    <button data-tab="browser">🌐 Navigateur</button>
+    <button data-tab="term">⌨ Terminal</button>
+    <button data-tab="trail">🔎 CloudTrail</button>
+    <button data-tab="remed">🛠 Remédiation</button>
+  </nav>
+
+  <main>
+    <!-- MISSION -->
+    <section id="mission" class="pane on">
+      <div class="brief">
+        <h1>Mission : Stratus Bank</h1>
+        <p><b>Stratus Bank</b>, néobanque fictive, a tout migré dans le cloud en trois semaines. Trop vite. Le 13 novembre, des données du coffre clients ont été lues en pleine nuit, et personne ne sait comment.</p>
+        <p>Vous êtes mandaté·e pour un <b>test d'intrusion autorisé</b> : refaites le chemin de l'attaquant depuis Internet jusqu'au coffre, puis menez l'enquête dans les journaux CloudTrail et proposez les correctifs.</p>
+        <p class="rules">Outils : un <b>navigateur</b> et un <b>terminal</b> avec un AWS CLI simulé (tapez <code>help</code>). Les drapeaux ont le format <code>NOIR{...}</code>. Tout est fictif et tourne dans votre navigateur : aucune vraie requête AWS n'est envoyée.</p>
+      </div>
+      <div id="acts"></div>
+    </section>
+
+    <!-- NAVIGATEUR -->
+    <section id="browser" class="pane">
+      <div class="bbar">
+        <button id="bBack" title="Précédent">←</button>
+        <form id="bForm"><input id="bUrl" spellcheck="false" value="stratusbank.fr"></form>
+        <button id="bGo">Aller</button>
+      </div>
+      <div id="bView" class="bview"></div>
+    </section>
+
+    <!-- TERMINAL -->
+    <section id="term" class="pane">
+      <div id="tOut" class="tout"></div>
+      <form id="tForm" class="tline" autocomplete="off">
+        <span id="tPrompt"></span><input id="tIn" spellcheck="false" autocapitalize="off">
+      </form>
+    </section>
+
+    <!-- CLOUDTRAIL -->
+    <section id="trail" class="pane">
+      <div class="trail-head">
+        <p>Événements du <b>trail d'organisation</b> (l'attaquant n'a pu couper que le trail local du compte). Période : 12 → 13 novembre 2026, heures UTC. Cliquez une ligne pour voir l'événement complet.</p>
+        <div class="filters">
+          <input id="fText" placeholder="Rechercher (IP, nom, clé…)">
+          <select id="fEvent"><option value="">Tous les événements</option></select>
+          <select id="fUser"><option value="">Toutes les identités</option></select>
+          <label><input type="checkbox" id="fErr"> erreurs seulement</label>
+        </div>
+      </div>
+      <table class="tt"><thead><tr><th>Heure (UTC)</th><th>Événement</th><th>Identité</th><th>IP source</th><th>Erreur</th></tr></thead><tbody id="tBody"></tbody></table>
+    </section>
+
+    <!-- REMEDIATION -->
+    <section id="remed" class="pane">
+      <h2>Rapport de remédiation</h2>
+      <p>Pour chaque constat, choisissez le correctif qui traite <b>la cause</b>. Quand tout est juste, le rapport est validé et livre le dernier drapeau.</p>
+      <div id="rList"></div>
+      <button id="rCheck" class="big">Valider le rapport</button>
+      <p id="rMsg"></p>
+    </section>
+  </main>
+
+  <script src="js/flags.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
