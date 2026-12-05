@@ -6,7 +6,7 @@
 
 ## Jouer
 
-- En ligne : activez GitHub Pages sur la branche `main` (dossier racine) puis ouvrez la page.
+- En ligne : activez GitHub Pages sur la branche `main` (dossier racine) puis ouvrez la page. site est en ligne sur https://vbenji23.github.io/nuage-noir-ctf/
 - En local : ouvrez `index.html`, ou lancez `python3 -m http.server` puis http://localhost:8000.
 
 Aucune installation n'est nécessaire et **aucune vraie requête AWS n'est envoyée** : le cloud, le site et l'AWS CLI sont simulés en JavaScript.
